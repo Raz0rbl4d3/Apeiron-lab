@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ápeiron</title>
+<style>
+  body {
+    background: #090f1b;
+    color: #d9e8ef;
+    font-family: monospace;
+    max-width: 800px;
+    margin: 60px auto;
+    padding: 24px;
+  }
+  h1 {
+    font-size: 48px;
+    letter-spacing: 8px;
+  }
+  .status {
+    color: #70cbbd;
+    letter-spacing: 3px;
+  }
+  nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 30px 0;
+  }
+  button {
+    background: #142333;
+    color: #a8e2df;
+    border: 1px solid #365366;
+    padding: 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    font: inherit;
+  }
+  button:hover {
+    background: #254052;
+  }
+  #painel {
+    background: #101b29;
+    padding: 20px;
+    border-left: 3px solid #70cbbd;
+  }
+  footer {
+    margin-top: 30px;
+    color: #78909e;
+  }
+</style>
+</head>
+<body>
+
+<p class="status">● SISTEMAS OPERACIONAIS</p>
+<h1>ÁPEIRON</h1>
+<p>THAÉLUM-GIR / ESTAÇÃO EXPERIMENTAL</p>
+
+<nav>
+  <button onclick="abrir('Laboratório',
+    'Sistemas computacionais e engenharia.')">
+    01 / Laboratório
+  </button>
+  <button onclick="abrir('Biblioteca',
+    'Acervo literário e científico.')">
+    02 / Biblioteca
+  </button>
+  <button onclick="abrir('Hangar',
+    'Embarcação Quimera em repouso.')">
+    03 / Hangar
+  </button>
+  <button onclick="abrir('Piscina',
+    'Nenhuma atividade produtiva obrigatória.')">
+    04 / Piscina
+  </button>
+</nav>
+
+<div id="painel">Selecione um compartimento.</div>
+
+<footer>ÁPEIRON OS // V.0.1</footer>
+
+<script>
+function abrir(nome, descricao) {
+  document.getElementById("painel").textContent =
+    nome.toUpperCase() + " // " + descricao;
+}
+</script>
+
+</body>
+</html>
