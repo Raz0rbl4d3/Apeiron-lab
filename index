@@ -1,0 +1,436 @@
+kawai
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Blog Fofo</title>
+
+    <!-- Importação das Fontes: Cherry Bomb One & IBM Plex Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===================================================
+           1. VARIÁVEIS DE CORES E BASE
+           =================================================== */
+        :root {
+            --rosa-claro: #FFE4EC;
+            --rosa-neon: #FF007F;
+            --rosa-medio: #FFB6C1;
+            --amarelo-neon: #FFF066;
+            --amarelo-pastel: #FFF9A6;
+            --branco: #FFFFFF;
+            --texto-escuro: #4A2E35;
+            --glass-bg: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.8);
+            --sombra-fofa: 0 8px 25px rgba(255, 0, 127, 0.15);
+        }
+
+        /* Reset e Fontes */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            letter-spacing: 0.5px;
+        }
+
+        /* Cursor Fofo (Coração Rosa) */
+        body, button, input, a {
+            cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='%23FF007F' stroke='%23FFFFFF' stroke-width='2'><path d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/></svg>"), auto;
+        }
+
+        body {
+            /* Degradê Dinâmico Rosa Claro, Branco e Rosa Neon */
+            background: linear-gradient(135deg, var(--rosa-claro), var(--branco), var(--rosa-medio), var(--rosa-neon));
+            background-size: 300% 300%;
+            animation: gradientBg 12s ease infinite;
+            color: var(--texto-escuro);
+            font-family: 'IBM Plex Mono', monospace;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        @keyframes gradientBg {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Aplicando Cherry Bomb One nos Títulos e Botões */
+        h1, h2, h3, h4, .font-cherry, .btn, .nav-icon {
+            font-family: 'Cherry Bomb One', cursive;
+            letter-spacing: 1px;
+        }
+
+        /* ===================================================
+           2. HEADER TRANSLÚCIDO (GLASSMORPHISM)
+           =================================================== */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 3px solid var(--branco);
+            box-shadow: var(--sombra-fofa);
+            padding: 15px 20px;
+            text-align: center;
+        }
+
+        .header-title {
+            font-size: 2.8rem;
+            color: var(--rosa-neon);
+            text-shadow: 3px 3px 0px var(--amarelo-neon), 5px 5px 0px var(--branco);
+            margin-bottom: 5px;
+        }
+
+        .header-bar-name {
+            background-color: var(--amarelo-neon);
+            color: var(--texto-escuro);
+            display: inline-block;
+            padding: 4px 18px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 2px dashed var(--rosa-neon);
+            margin-bottom: 10px;
+        }
+
+        .header-icons-bar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 5px;
+        }
+
+        .nav-icon {
+            background: var(--branco);
+            color: var(--rosa-neon);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border: 2px solid var(--rosa-claro);
+            transition: all 0.2s ease;
+        }
+
+        .nav-icon:hover {
+            background: var(--amarelo-neon);
+            transform: scale(1.15) rotate(-5deg);
+            border-color: var(--rosa-neon);
+        }
+
+        /* ===================================================
+           3. ESTRUTURA PRINCIPAL (LAYOUT BLOG)
+           =================================================== */
+        .container {
+            max-width: 1100px;
+            margin: 30px auto 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 320px; /* Feed de posts + Sidebar */
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr; /* Responsivo em telas menores */
+            }
+        }
+
+        /* ===================================================
+           4. POSTS (ROLAGEM INFINITA)
+           =================================================== */
+        .posts-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .post-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(8px);
+            border: 3px solid var(--branco);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--sombra-fofa);
+            position: relative;
+        }
+
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px dotted var(--rosa-medio);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .post-title {
+            color: var(--rosa-neon);
+            font-size: 1.6rem;
+            text-shadow: 1px 1px 0px var(--amarelo-neon);
+        }
+
+        .post-date {
+            background: var(--amarelo-pastel);
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .post-content p {
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .btn {
+            background: var(--rosa-neon);
+            color: var(--branco);
+            border: none;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            box-shadow: 2px 2px 0px var(--amarelo-neon);
+            transition: all 0.2s ease;
+        }
+
+        .btn:hover {
+            background: var(--amarelo-neon);
+            color: var(--texto-escuro);
+            box-shadow: 2px 2px 0px var(--rosa-neon);
+        }
+
+        /* ===================================================
+           5. SIDEBAR (DIREITA)
+           =================================================== */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .sidebar-box {
+            background: rgba(255, 255, 255, 0.8);
+            border: 3px solid var(--branco);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: var(--sombra-fofa);
+        }
+
+        .sidebar-title {
+            color: var(--rosa-neon);
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 2px dashed var(--amarelo-neon);
+            padding-bottom: 5px;
+        }
+
+        /* Sobre Mim */
+        .profile-img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 3px solid var(--rosa-neon);
+            margin: 0 auto 10px auto;
+            display: block;
+            background: var(--rosa-claro);
+        }
+
+        /* Links Legais & Arquivo */
+        .sidebar-list {
+            list-style: none;
+        }
+
+        .sidebar-list li {
+            margin-bottom: 8px;
+        }
+
+        .sidebar-list a {
+            color: var(--texto-escuro);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+
+        .sidebar-list a:hover {
+            color: var(--rosa-neon);
+            background: var(--amarelo-pastel);
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+
+        /* Espaço para Blinkies */
+        .blinkies-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .blinkie-placeholder {
+            width: 150px;
+            height: 20px;
+            background: linear-gradient(90deg, var(--rosa-neon), var(--amarelo-neon));
+            border: 1px solid var(--texto-escuro);
+            font-size: 0.65rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--texto-escuro);
+            font-weight: bold;
+        }
+
+        /* Indicador de carregamento para Rolagem Infinita */
+        .loading-trigger {
+            text-align: center;
+            padding: 20px;
+            font-weight: 600;
+            color: var(--rosa-neon);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER TRANSLÚCIDO -->
+    <header>
+        <h1 class="header-title">Meu Cantinho Kawaii</h1>
+        <div class="header-bar-name">✦ Bem-vindo(a) ao meu diário digital ✦</div>
+        
+        <nav class="header-icons-bar">
+            <a href="#" class="nav-icon" title="Home">✿</a>
+            <a href="#" class="nav-icon" title="Fotos">★</a>
+            <a href="#" class="nav-icon" title="Músicas">♫</a>
+            <a href="#" class="nav-icon" title="Contato">✉</a>
+        </nav>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <div class="container">
+
+        <!-- SEÇÃO DE POSTS (FEED COM ROLAGEM INFINITA) -->
+        <main class="posts-feed" id="postsContainer">
+            
+            <article class="post-card">
+                <div class="post-header">
+                    <h2 class="post-title">Primeiro Post do Blog!</h2>
+                    <span class="post-date">21/07/2026</span>
+                </div>
+                <div class="post-content">
+                    <p>Olá mundo! Esse é o esqueleto inicial do meu novo blog estilo Y2K/fofo com degradê animado em rosa e amarelo. Gostaram das fontes?</p>
+                    <button class="btn">Leia mais ♡</button>
+                </div>
+            </article>
+
+            <article class="post-card">
+                <div class="post-header">
+                    <h2 class="post-title">Coisas que amo no design retrô</h2>
+                    <span class="post-date">20/07/2026</span>
+                </div>
+                <div class="post-content">
+                    <p>Adoro usar blinkies, cursores personalizados e combinar fontes divertidas como Cherry Bomb One com fontes monoespaçadas!</p>
+                    <button class="btn">Leia mais ♡</button>
+                </div>
+            </article>
+
+            <!-- Gatilho do Scroll Infinito -->
+            <div id="loading" class="loading-trigger font-cherry">
+                Carregando mais fofuras... ♡
+            </div>
+        </main>
+
+        <!-- SIDEBAR (DIREITA) -->
+        <aside class="sidebar">
+            
+            <!-- Caixa Sobre Mim -->
+            <div class="sidebar-box">
+                <h3 class="sidebar-title">★ Sobre Mim</h3>
+                <img src="https://via.placeholder.com/90/FFB6C1/FFFFFF?text=Avatar" alt="Avatar" class="profile-img">
+                <p style="font-size: 0.85rem; text-align: center;">Criador(a) de conteúdo apaixonado(a) por estética Y2K, web design e coisas fofas.</p>
+            </div>
+
+            <!-- Caixa Sites Legais -->
+            <div class="sidebar-box">
+                <h3 class="sidebar-title">✿ Sites Legais</h3>
+                <ul class="sidebar-list">
+                    <li><a href="#" target="_blank">➜ Neocities.org</a></li>
+                    <li><a href="#" target="_blank">➜ Pinterest Inspiration</a></li>
+                    <li><a href="#" target="_blank">➜ Gif City Archive</a></li>
+                </ul>
+            </div>
+
+            <!-- Caixa Arquivo -->
+            <div class="sidebar-box">
+                <h3 class="sidebar-title">📁 Arquivo</h3>
+                <ul class="sidebar-list">
+                    <li><a href="#">Julho 2026 (12)</a></li>
+                    <li><a href="#">Junho 2026 (08)</a></li>
+                    <li><a href="#">Maio 2026 (05)</a></li>
+                </ul>
+            </div>
+
+            <!-- Espaço para Blinkies -->
+            <div class="sidebar-box">
+                <h3 class="sidebar-title">✨ Blinkies</h3>
+                <div class="blinkies-grid">
+                    <div class="blinkie-placeholder">BLINKIE 1</div>
+                    <div class="blinkie-placeholder">BLINKIE 2</div>
+                    <div class="blinkie-placeholder">BLINKIE 3</div>
+                </div>
+            </div>
+
+        </aside>
+
+    </div>
+
+    <!-- SCRIPT SIMPLES PARA ROLAGEM INFINITA (EXEMPLO) -->
+    <script>
+        let postCount = 3;
+        
+        // Detecta quando o usuário chega perto do fim da página
+        window.addEventListener('scroll', () => {
+            if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 300) {
+                loadMorePosts();
+            }
+        });
+
+        function loadMorePosts() {
+            const container = document.getElementById('postsContainer');
+            const loading = document.getElementById('loading');
+            
+            // Simula adição de novos posts na rolagem
+            for(let i = 0; i < 2; i++) {
+                const newPost = document.createElement('article');
+                newPost.className = 'post-card';
+                newPost.innerHTML = `
+                    <div class="post-header">
+                        <h2 class="post-title">Post Novo #${postCount++}</h2>
+                        <span class="post-date">Hoje</span>
+                    </div>
+                    <div class="post-content">
+                        <p>Esse é um post carregado automaticamente via rolagem infinita no estilo blog!</p>
+                        <button class="btn">Leia mais ♡</button>
+                    </div>
+                `;
+                // Insere antes do gatilho de carregamento
+                container.insertBefore(newPost, loading);
+            }
+        }
+    </script>
+
+</body>
+</html>
