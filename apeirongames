@@ -1,0 +1,850 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ápeiron — a nerdbsb project</title>
+
+    <!-- 01. FONTES ORIGINAIS NERDBSB -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,300..700;1,300..700&family=Zen+Kaku+Gothic+New:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* =========================================
+           02. VARIÁVEIS
+           ========================================= */
+
+        :root {
+            --background: #09070b;
+            --terminal: #100910;
+            --neon: #ff4785;
+            --text: #ff91c3;
+            --light: #ffd2e9;
+            --border: #73304e;
+            --font-body: 'Source Code Pro', monospace;
+            --font-title: 'Zen Kaku Gothic New', sans-serif;
+
+            color-scheme: dark;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: var(--font-body);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-title);
+        }
+
+        /* =========================================
+           03. TERMINAL E ILUMINAÇÃO TUBULAR
+           ========================================= */
+
+        .apeiron-wrapper {
+            padding: 32px 18px;
+        }
+
+        #cat-shell {
+            position: relative;
+            background: var(--terminal);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 17px;
+
+            box-shadow:
+                -14px 0 38px -8px #ff278e,
+                 14px 0 38px -8px #ff278e,
+                 inset 0 0 20px #29101f;
+        }
+
+        #cat-shell::before,
+        #cat-shell::after {
+            content: "";
+            position: absolute;
+            top: 15%;
+            height: 70%;
+            width: 3px;
+            background: #ffd5eb;
+            box-shadow: 0 0 14px 4px #ff329a;
+            border-radius: 4px;
+            pointer-events: none;
+        }
+
+        #cat-shell::before {
+            left: -6px;
+        }
+
+        #cat-shell::after {
+            right: -6px;
+        }
+
+        /* =========================================
+           04. IDENTIDADE VISUAL
+           ========================================= */
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 17px;
+        }
+
+        .brand-logo {
+            width: 76px;
+            height: 76px;
+            flex-shrink: 0;
+            filter: drop-shadow(0 0 5px #ff4785);
+        }
+
+        .brand-title {
+            font-family: var(--font-title);
+            font-weight: 700;
+            font-size: clamp(20px, 5vw, 29px);
+            letter-spacing: 4px;
+            color: var(--light);
+            text-shadow: 0 0 13px var(--neon);
+            margin: 0;
+        }
+
+        .brand-subtitle {
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        /* =========================================
+           05. ARCADE HEADER
+           ========================================= */
+
+        .arcade {
+            border: 1px solid #6b284d;
+            background: #09060c;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .arcade-heading {
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 10px;
+        }
+
+        .game-title {
+            font-family: var(--font-title);
+            font-weight: 700;
+        }
+
+        #cat-game {
+            display: block;
+            width: 100%;
+            touch-action: none;
+        }
+
+        .arcade-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px;
+            gap: 6px;
+            border-top: 1px solid #361426;
+        }
+
+        .game-buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        #cat-status {
+            font-size: 9px;
+        }
+
+        .cat-button {
+            background: #291020;
+            color: #ffb8dc;
+            border: 1px solid var(--border);
+            font: 10px var(--font-body);
+            padding: 9px 12px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        /* =========================================
+           06. MENU DE NAVEGAÇÃO
+           ========================================= */
+
+        .navigation {
+            border-bottom: 1px solid #50223c;
+            padding: 13px 0;
+            margin-bottom: 13px;
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .cat-nav {
+            background: transparent;
+            border: 0;
+            color: var(--text);
+            font: 10px var(--font-body);
+            padding: 4px 0;
+            cursor: pointer;
+        }
+
+        .cat-nav:hover {
+            color: #fff;
+            text-shadow: 0 0 9px var(--neon);
+        }
+
+        /* =========================================
+           07. CONTEÚDO E SCROLLBAR NEON
+           ========================================= */
+
+        .content-wrapper {
+            position: relative;
+        }
+
+        #cat-content {
+            height: 255px;
+            overflow-y: scroll;
+            padding-right: 12px;
+            font-size: 11px;
+            line-height: 2.2;
+        }
+
+        #cat-content::-webkit-scrollbar {
+            width: 7px;
+        }
+
+        #cat-content::-webkit-scrollbar-track {
+            background: #25101e;
+            border-radius: 8px;
+        }
+
+        #cat-content::-webkit-scrollbar-thumb {
+            background: linear-gradient(
+                180deg,
+                #ffe2f3,
+                #ff4785,
+                #8c176c
+            );
+            border-radius: 8px;
+        }
+
+        .system-label {
+            font-size: 10px;
+            letter-spacing: 2px;
+            opacity: .6;
+        }
+
+        .directory-title {
+            color: #ffc0e0;
+            font-family: var(--font-title);
+            font-weight: 700;
+        }
+
+        /* =========================================
+           08. MARCA-D'ÁGUA JAPONESA
+           ========================================= */
+
+        .cat-watermark {
+            position: absolute;
+            right: 32px;
+            top: 16px;
+
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+
+            font-family: var(--font-title);
+            font-weight: 700;
+            font-size: 35px;
+            letter-spacing: 5px;
+
+            color: var(--text);
+            opacity: .12;
+
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* =========================================
+           09. FOOTER
+           ========================================= */
+
+        .terminal-footer {
+            border-top: 1px solid #50223c;
+            margin-top: 12px;
+            padding-top: 9px;
+            font-size: 9px;
+            letter-spacing: 1px;
+            opacity: .6;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="apeiron-wrapper">
+
+    <main id="cat-shell">
+
+        <!-- 10. LOGOTIPO FELINO -->
+
+        <header class="brand">
+
+            <svg
+                class="brand-logo"
+                viewBox="0 0 110 100"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-label="Logotipo Ápeiron"
+                role="img">
+
+                <g
+                    fill="none"
+                    stroke="#ffb6db"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                    stroke-linecap="round">
+
+                    <!-- Cabeça e orelhas -->
+
+                    <path d="
+                        M25 34
+                        Q20 20 24 7
+                        Q37 8 46 23
+                        Q55 20 64 23
+                        Q73 8 86 7
+                        Q90 20 85 34
+                        Q94 46 92 59
+                        C92 81 76 91 55 91
+                        C34 91 18 81 18 59
+                        Q16 46 25 34Z
+                    "/>
+
+                    <!-- Interior das orelhas -->
+
+                    <path d="
+                        M29 25 L29 15 Q36 18 40 25
+                        M81 25 L81 15 Q74 18 70 25
+                    "/>
+
+                    <!-- Infinito -->
+
+                    <path d="
+                        M32 55
+                        C32 29 78 81 78 55
+                        S32 81 32 55Z
+                    "/>
+
+                    <!-- Bigodes -->
+
+                    <path d="
+                        M27 61 L5 53
+                        M27 68 L3 68
+                        M29 75 L9 84
+                        M83 61 L105 53
+                        M83 68 L107 68
+                        M81 75 L101 84
+                    "/>
+
+                </g>
+
+            </svg>
+
+            <div>
+                <h1 class="brand-title">ÁPEIRON</h1>
+                <div class="brand-subtitle">
+                    a nerdbsb project
+                </div>
+            </div>
+
+        </header>
+
+        <!-- 11. HELP AURI GET TO HER BEIJU! -->
+
+        <section class="arcade">
+
+            <div class="arcade-heading">
+
+                <span class="game-title">
+                    Help Auri get to her beiju!
+                </span>
+
+                <span id="cat-score">000%</span>
+
+            </div>
+
+            <canvas
+                id="cat-game"
+                width="640"
+                height="125">
+            </canvas>
+
+            <div class="arcade-controls">
+
+                <span id="cat-status">
+                    ARCADE // 001
+                </span>
+
+                <div class="game-buttons">
+
+                    <button
+                        class="cat-button"
+                        id="cat-start"
+                        type="button">
+                        START
+                    </button>
+
+                    <button
+                        class="cat-button"
+                        id="cat-jump"
+                        type="button">
+                        ↑ JUMP
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- 12. NAVEGAÇÃO -->
+
+        <nav class="navigation">
+
+            <button class="cat-nav" data-page="home">
+                HOME
+            </button>
+
+            <button class="cat-nav" data-page="directory">
+                DIRECTORY
+            </button>
+
+            <button class="cat-nav" data-page="projects">
+                PROJECTS
+            </button>
+
+            <button class="cat-nav" data-page="about">
+                ABOUT
+            </button>
+
+        </nav>
+
+        <!-- 13. CONTEÚDO PRINCIPAL -->
+
+        <div class="content-wrapper">
+
+            <div
+                class="cat-watermark"
+                lang="ja"
+                aria-hidden="true">
+                可愛い天才
+            </div>
+
+            <section id="cat-content">
+
+                <div class="system-label">
+                    THAÉLUM-GIR // SYS.01
+                </div>
+
+                <p>
+                    [ OK ] Sistemas operacionais<br>
+                    [ OK ] Quimera acoplada<br>
+                    [ -- ] Leviatã em construção<br>
+                    [ OK ] Beiju Enterprise<br>
+                    [ OK ] Protocolo felino ativado
+                </p>
+
+                <p class="directory-title">
+                    &gt; DIRETÓRIO DA NAVE
+                </p>
+
+                01 / LABORATÓRIO<br>
+                02 / BIBLIOTECA<br>
+                03 / HANGAR<br>
+                04 / SALA DE GAMES<br>
+                05 / BEIJU ENTERPRISE<br>
+                06 / DEPARTAMENTO AUDIOVISUAL<br>
+                07 / TEATRO BRUTALISTA<br><br>
+
+                root@apeiron:~$ ▌
+
+            </section>
+
+        </div>
+
+        <!-- 14. RODAPÉ -->
+
+        <footer class="terminal-footer">
+            NERDBSB © // FELINE OPERATING SYSTEM
+        </footer>
+
+    </main>
+
+</div>
+
+<script>
+
+/* =========================================
+   15. BEIJU GAME ENGINE
+   ========================================= */
+
+(() => {
+
+    const canvas = document.getElementById('cat-game');
+    const ctx = canvas.getContext('2d');
+    const status = document.getElementById('cat-status');
+    const score = document.getElementById('cat-score');
+
+    let running = false;
+    let distance = 0;
+    let y = 0;
+    let velocity = 0;
+    let obstacles = [];
+    let spawn = 0;
+    let last = 0;
+    let animation = 0;
+
+    /* Renderização */
+
+    function draw() {
+
+        ctx.fillStyle = '#09060c';
+        ctx.fillRect(0, 0, 640, 125);
+
+        /* Estrelas */
+
+        for (let i = 0; i < 40; i++) {
+
+            ctx.fillStyle =
+                i % 4 === 0 ? '#b74d84' : '#49203a';
+
+            ctx.fillRect(
+                ((i * 139.7 - distance * 3) % 640 + 640) % 640,
+                8 + (i * 37) % 85,
+                2,
+                2
+            );
+
+        }
+
+        /* Solo */
+
+        ctx.strokeStyle = '#71334e';
+        ctx.beginPath();
+        ctx.moveTo(0, 106);
+        ctx.lineTo(640, 106);
+        ctx.stroke();
+
+        /* Personagem Auri */
+
+        ctx.font = 'bold 26px "Source Code Pro", monospace';
+        ctx.fillStyle = '#ff9aca';
+        ctx.shadowColor = '#ff4785';
+        ctx.shadowBlur = 8;
+
+        ctx.fillText(
+            '<o>',
+            38 + (distance >= 100 ? 520 : 0),
+            100 - y
+        );
+
+        ctx.shadowBlur = 0;
+
+        /* Obstáculos */
+
+        obstacles.forEach(obstacle => {
+
+            ctx.strokeStyle = '#ff4785';
+
+            ctx.strokeRect(
+                obstacle.x,
+                106 - obstacle.h,
+                18,
+                obstacle.h
+            );
+
+        });
+
+        /* Beiju */
+
+        if (distance < 100) {
+
+            ctx.fillStyle = '#ffe5c1';
+            ctx.beginPath();
+
+            ctx.arc(
+                607,
+                104,
+                16,
+                Math.PI,
+                2 * Math.PI
+            );
+
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.font = '10px "Source Code Pro", monospace';
+            ctx.fillStyle = '#ffb8dc';
+            ctx.fillText('BEIJU', 589, 78);
+
+        } else {
+
+            ctx.font = '20px "Source Code Pro", monospace';
+            ctx.fillStyle = '#ffb8dc';
+
+            ctx.fillText(
+                'BEIJU ACQUIRED! ♡',
+                205,
+                45
+            );
+
+        }
+
+        /* Pontuação */
+
+        score.textContent =
+            String(
+                Math.min(100, Math.floor(distance))
+            ).padStart(3, '0') + '%';
+
+    }
+
+    /* =====================================
+       16. FÍSICA E COLISÕES
+       ===================================== */
+
+    function frame(time) {
+
+        if (!running) return;
+
+        const dt = Math.min(
+            (time - last) / 1000,
+            .035
+        );
+
+        last = time;
+
+        distance += dt * 5;
+
+        velocity -= dt * 760;
+
+        y = Math.max(
+            0,
+            y + velocity * dt
+        );
+
+        if (y === 0) {
+            velocity = 0;
+        }
+
+        /* Geração de obstáculos */
+
+        spawn -= dt;
+
+        if (spawn <= 0 && distance < 85) {
+
+            obstacles.push({
+                x: 650,
+                h: 15 + Math.random() * 12
+            });
+
+            spawn = 1.6 + Math.random() * .8;
+
+        }
+
+        /* Movimento */
+
+        obstacles.forEach(obstacle => {
+
+            obstacle.x -=
+                dt * (240 + distance * .5);
+
+        });
+
+        obstacles = obstacles.filter(
+            obstacle => obstacle.x > -25
+        );
+
+        /* Colisões */
+
+        const collision = obstacles.some(
+            obstacle =>
+                obstacle.x < 78 &&
+                obstacle.x + 18 > 44 &&
+                y < obstacle.h - 2
+        );
+
+        if (collision) {
+
+            running = false;
+            status.textContent = 'NO BEIJU :(';
+
+        } else if (distance >= 100) {
+
+            running = false;
+            status.textContent = 'MISSION COMPLETE ♡';
+
+        }
+
+        draw();
+
+        if (running) {
+
+            animation = requestAnimationFrame(frame);
+
+        }
+
+    }
+
+    /* =====================================
+       17. CONTROLES
+       ===================================== */
+
+    function start() {
+
+        cancelAnimationFrame(animation);
+
+        running = true;
+        distance = 0;
+        y = 0;
+        velocity = 0;
+        obstacles = [];
+        spawn = .5;
+        last = performance.now();
+
+        status.textContent = 'MISSION IN PROGRESS';
+
+        animation = requestAnimationFrame(frame);
+
+    }
+
+    function jump() {
+
+        if (running && y === 0) {
+
+            velocity = 300;
+
+        }
+
+    }
+
+    document.getElementById('cat-start')
+        .addEventListener('click', start);
+
+    document.getElementById('cat-jump')
+        .addEventListener('click', jump);
+
+    canvas.addEventListener('pointerdown', jump);
+
+    document.addEventListener('keydown', event => {
+
+        if (running && event.code === 'Space') {
+
+            event.preventDefault();
+            jump();
+
+        }
+
+    });
+
+    draw();
+
+    /* Atualiza a renderização após carregar as fontes */
+
+    if (document.fonts) {
+
+        document.fonts.ready.then(() => {
+
+            if (!running) draw();
+
+        });
+
+    }
+
+})();
+
+
+/* =========================================
+   18. SISTEMA DE NAVEGAÇÃO
+   ========================================= */
+
+(() => {
+
+    const content = document.getElementById('cat-content');
+
+    const home = content.innerHTML;
+
+    const pages = {
+
+        home: home,
+
+        directory: `
+            &gt; DIRETÓRIO DA NAVE<br><br>
+
+            01 / LABORATÓRIO<br>
+            02 / BIBLIOTECA<br>
+            03 / HANGAR<br>
+            04 / SALA DE GAMES<br>
+            05 / BEIJU ENTERPRISE<br>
+            06 / DEPARTAMENTO AUDIOVISUAL<br>
+            07 / TEATRO BRUTALISTA<br>
+            08 / JARDIM<br>
+            09 / PISCINA<br>
+            10 / MINI MUSEU<br>
+            11 / CORREDOR
+        `,
+
+        projects: `
+            &gt; ACTIVE PROJECTS<br><br>
+
+            [ BUILDING ] LEVIATÃ<br>
+            [ ACTIVE ] ÁPEIRON<br>
+            [ ONLINE ] QUIMERA<br>
+            [ CRITICAL ] OPERAÇÃO BEIJU
+        `,
+
+        about: `
+            &gt; ÁPEIRON<br>
+
+            a nerdbsb project<br><br>
+
+            LOCATION: THAÉLUM-GIR<br>
+            CLASS: EXPLORATION VESSEL<br>
+            INTERFACE: NEON TERMINAL<br>
+            FELINE PROTOCOL: ENABLED<br><br>
+
+            Ad infinitum_
+        `
+
+    };
+
+    document.querySelectorAll('.cat-nav').forEach(button => {
+
+        button.addEventListener('click', () => {
+
+            content.innerHTML = pages[button.dataset.page];
+            content.scrollTop = 0;
+
+        });
+
+    });
+
+})();
+
+</script>
+
+</body>
+</html>
